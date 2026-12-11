@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one qubit have one and two basis labels respectively. The strict cardinality hypotheses rule out target sets in these dimensions.",
+      "clause": "circuit-domain",
+      "conclusion": "The circuit portion defines the family tested by the exclusion. Its final layer applies the one-qubit Hadamard to every qubit.",
+      "definitions": "Boolean values encode the two computational basis bit values, and functions on the finite qubit index set encode whole labels. The real energy function indexes the diagonal Hamiltonian entries.",
+      "dependencies": "Equation thirty-two supplies the circuit and the arbitrary diagonal unitary. Arbitrary real energies parameterize all unit complex phase factors.",
+      "hypotheses": "Equation thirty-two permits an arbitrary diagonal unitary acting on the equal superposition, and the target subset is independently chosen. Its cardinality conditions are checked separately.",
+      "nonvacuity": "There are real spectra for every qubit count. At three qubits the eight basis labels admit four-element target sets.",
+      "quantifiers": "The target ranges independently over every natural qubit count, every real spectrum on its basis, and every finite target subset of that basis.",
+      "scope_and_credit": "Streif and Leib give the fixed Hadamard circuit in Section Seven. The transverse-field mixer studied in Section Six has a different family of allowed mixing layers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero qubits there is one input label and the inner coordinate sum is empty. The sign and normalization factors both evaluate to one.",
+      "clause": "output-amplitude",
+      "conclusion": "The output coefficient equals the Walsh sum of the input phases divided by two raised to the qubit count, as in the Lean let binding.",
+      "definitions": "Each coordinate contributes one to the sign exponent exactly if both bits are one. The complex phase is the exponential of negative imaginary unit times the real input energy.",
+      "dependencies": "The uniform input and the tensor Hadamard in equation thirty-two supply the two normalization factors. The coordinate sign matches the Walsh factor in equation thirty-five.",
+      "hypotheses": "The circuit uses a normalized equal superposition, diagonal entries of unit modulus, and the normalized one-qubit Hadamard at each qubit.",
+      "nonvacuity": "At positive qubit count there are multiple input labels and both possible coordinate contributions occur. The denominator is nonzero for every qubit count.",
+      "quantifiers": "For each output label, the outer sum ranges over all input labels and the inner sum over every coordinate of the paired labels.",
+      "scope_and_credit": "The Lean coefficient explicitly expands the output state defined by Streif and Leib in equation thirty-two, including the phase sign and normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A two-element set and the full basis both lie outside the strict interval. The one-label branch lies outside it as well.",
+      "clause": "strict-cardinality",
+      "conclusion": "Both strict inequalities are antecedents of the same exclusion. Every target set of intermediate cardinality is tested.",
+      "definitions": "The dimension of the span of the chosen orthonormal basis labels equals its finite set cardinality. The full basis size is two raised to the qubit count.",
+      "dependencies": "The abstract and concluding paragraph state both bounds and transfer the claim to IQP. The branch following equation thirty-nine addresses the more-than-two case.",
+      "hypotheses": "The target set has strictly more than two labels and strictly fewer than the entire computational basis, as in the abstract and conclusion.",
+      "nonvacuity": "A two-qubit basis has four elements and admits a three-element target, so both strict hypotheses are jointly satisfiable.",
+      "quantifiers": "The two cardinality implications apply to every finite target set at the independently quantified qubit count and real spectrum.",
+      "scope_and_credit": "The strict interval follows the stated exclusion of Streif and Leib. Section Seven gives separate constructions for targets of size one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero amplitude at a selected label breaks genuineness. A nonzero outside amplitude breaks exact support and prevents unit overlap with a vector confined to the selected labels.",
+      "clause": "exact-support-and-unit-overlap",
+      "conclusion": "Equality in the inner-product bound for unit vectors gives proportionality by a unit scalar and therefore equal support. Conversely, exact support lets the normalized output supply the target vector.",
+      "definitions": "The support relation equates nonzero complex amplitude with target membership. The overlap formula uses coefficients that are the conjugate coordinates of the target ket.",
+      "dependencies": "Section Six defines genuine superposition by nonvanishing target amplitudes. Equation thirty-three and the preceding normalization give the overlap test in Section Seven.",
+      "hypotheses": "The circuit output is a unit vector by unitarity. The overlap also uses a unit target vector with genuine support on the selected labels.",
+      "nonvacuity": "Both tests compare unit vectors over the same finite basis. When exact target support holds, conjugating the output amplitudes on that support supplies the required coefficients.",
+      "quantifiers": "Exact support evaluates every output label. The equivalent overlap asks for a coefficient at each target label, with each coefficient nonzero and the full vector normalized.",
+      "scope_and_credit": "The exact-support reformulation preserves the unit-overlap question posed by Streif and Leib in Section Seven and the genuineness condition from Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either endpoint of the interval an antecedent is false. Within the interval the negation covers the full pointwise equivalence.",
+      "clause": "direction-of-the-exclusion",
+      "conclusion": "The frozen direction asserts impossibility of exact intermediate support. The preserved proposition has the direction required for disproof by an IQP witness.",
+      "definitions": "The text asks whether a witness exists. The formal proposition expresses the universally quantified exclusion asserted in the article, which a witness would refute.",
+      "dependencies": "The assertion is located after equation thirty-nine, and its stated interval is in the abstract and conclusion. The source comparison follows the assertion as written.",
+      "hypotheses": "The exclusion uses the arbitrary phase layer, fixed Hadamard layer and intermediate cardinality conditions identified in the preceding clauses.",
+      "nonvacuity": "The two size hypotheses are jointly satisfiable. The universal exclusion expresses a distinct assertion about the resulting amplitudes.",
+      "quantifiers": "Lean universally binds the qubit count, real spectrum and target set, and negates the pointwise support test under the two strict cardinality hypotheses.",
+      "scope_and_credit": "The assertion is due to Streif and Leib. The registered Trureturing refutation at a mixing angle of one eighth of pi applies to the already indexed transverse-field QAOA proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4bfefd39a79eb43c003d1c3fd10bf190bfe02f869bc834800364976b2f2f8057",
+  "repository": "lean4human/L4H-20261211-194905-2AC4-StreifLeibInstantaneousQuantumPolynomialIntermediateSupport",
+  "reviewer_operation": "site-review-lUb6HM2KDQeRQVHL32iX2z_qHz6WXrx63bsIiMyqRco",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript records the independent IQP unit-overlap question from Section Seven and the exclusion asserted after equation thirty-nine. The matched clauses cover the circuit, its output coefficient, the independent domains and quantifiers, both strict size bounds and the negated exact-support relation. Sections Six and Seven supply genuineness and normalized overlap. The equality case for the overlap of unit vectors yields the exact-support test. The abstract and conclusion supply the strict upper bound. This audit checks fidelity to the authors’ assertion. Its truth is the proof obligation.",
+  "source_digest": "a6ce6cad3f0e96623a332b2fe6dcf1f3040dd29346420b437d4d79406c29d83d",
+  "target_id": "proposition"
+}

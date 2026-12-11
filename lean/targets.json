@@ -24,6 +24,30 @@
           "value": "判断对角相位层之后在每个量子比特上施加 Hadamard 门，能否使输出的精确计算基支撑严格多于两个基态且少于整个计算基。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero or one qubit there are no intermediate sets. An exactly two-element set and the full basis both fail the strict bounds at every dimension where they occur.",
+        "correspondence": {
+          "conclusion": "The target asserts universal exclusion of exact support. For each admissible choice the universally tested equivalence between nonzero amplitude and membership is negated.",
+          "correspondence": "The circuit expansion gives the displayed coefficient. Equality for overlap of unit vectors gives the exact support reformulation of equation thirty-three. The Lean implications and negation preserve the thresholds and the authors’ asserted direction.",
+          "definitions": "A bit string is a Boolean function on the finite qubit index set. The real spectrum gives a diagonal phase, and a Walsh sum gives the output amplitude after the fixed Hadamard layer. Genuine support is nonzero amplitude exactly at the selected labels.",
+          "hypotheses": "The count is a natural number, the real spectrum is arbitrary, and the finite target set is independently chosen. Its cardinality must exceed two and be strictly below the full basis size.",
+          "reviewer": "site-review-lUb6HM2KDQeRQVHL32iX2z_qHz6WXrx63bsIiMyqRco",
+          "scope": "Section Seven independently poses the question for the fixed Hadamard circuit. Section Six with the four restricted mixer angles gives equivalent reachability through input and output diagonal phases. The separate public topic admits an arbitrary real mixer angle.",
+          "source_statement": "In Section Seven the authors ask whether normalized complex target coefficients can yield unit overlap with the circuit output. After equation thirty-nine they assert exclusion of genuine superpositions with more than two labels, with the strict upper bound stated in the abstract and conclusion."
+        },
+        "dependencies": "The correspondence uses genuineness from Section Six, equations thirty-two through thirty-five and the assertion following equation thirty-nine in Section Seven, and the stated bounds in the abstract and conclusion.",
+        "domains": "Natural qubit counts index Boolean computational-basis labels. Energies are real, amplitudes are complex and target sets are finite subsets of the basis.",
+        "evidence": {
+          "audit_sha256": "1e6b1f61556ed5ce8b78ad6f33815849ea2991b7d3fee39c7827785efbeb56a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4bfefd39a79eb43c003d1c3fd10bf190bfe02f869bc834800364976b2f2f8057"
+        },
+        "nonvacuity": "A two-qubit basis admits a target of size three. The hypotheses specify size and independent spectral choice, while the conclusion tests circuit realization.",
+        "preparer": "site-publication-82decdf340605e01e309c2f8b1b3d1d98f5a6eea",
+        "reviewer": "site-review-lUb6HM2KDQeRQVHL32iX2z_qHz6WXrx63bsIiMyqRco",
+        "source_sha256": "a6ce6cad3f0e96623a332b2fe6dcf1f3040dd29346420b437d4d79406c29d83d",
+        "target_digest": "fecd92061a9778b8528558051a2dc1f3e44117ed3f8cc67bf4528fc4fd0d7b42"
+      },
       "source": {
         "authors": [
           "Michael Streif",
@@ -35,7 +59,7 @@
         "revision": "82decdf340605e01e309c2f8b1b3d1d98f5a6eea",
         "sha256": "a6ce6cad3f0e96623a332b2fe6dcf1f3040dd29346420b437d4d79406c29d83d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fecd92061a9778b8528558051a2dc1f3e44117ed3f8cc67bf4528fc4fd0d7b42"
     }
   }
